@@ -46,10 +46,10 @@ The whole session (Create → Delete) lasted 45.4 min, about $0.61. Most of that
 
 - [hw1-gpu-media-worker.ipynb](hw1-gpu-media-worker.ipynb): the notebook, with the outputs of my run on 30 Nov 2026
 - [results/](results/): the ten assets, the four style previews, and `metrics.json` (settings, timings, file hashes, cost)
-- `common.py`, `image.py`, `models.py`, `share_card.py`: the course's helper code the notebook imports (Endpoint setup, image requests, cost math, share card), copied unchanged; see [Credits](../README.md#credits)
+- `common.py`, `image.py`, `models.py`, `share_card.py`: the course's helper code the notebook imports (Endpoint setup, image requests, cost math, share card), copied unchanged
 
 ## How to run it
 
-1. Set up the environment ([Setup](../README.md#setup)) and open the notebook with it as the kernel. The helper files sit next to the notebook, so cell 1 finds them.
+1. Create the environment with `uv sync` from the repository root and open the notebook with it as the kernel. The helper files sit next to the notebook, so cell 1 finds them.
 2. Running the GPU cells starts a **new, billed** GPU session; my results above are already saved. Create an Endpoint from the [Sana template](https://console.nebius.com/serverless/endpoint/create?template=sana) (preemptible L40S in eu-north1, bearer token on), click Create, and run the cells top to bottom. The Endpoint URL and token are saved to `01-homework/.env` and new images go to `01-homework/runs/`; Git ignores both.
 3. Delete the Endpoint as soon as the ten images are done: it bills every second it is running, even idle.
