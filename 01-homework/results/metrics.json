@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "mode": "endpoint",
+  "startup_s": null,
+  "ready_wait_s": 493.8,
+  "load_s": null,
+  "latency_s": [
+    3.078,
+    3.358,
+    3.548,
+    3.131,
+    3.001,
+    3.138,
+    2.892,
+    3.013,
+    2.897,
+    2.981
+  ],
+  "billable_s": null,
+  "billing_basis": "unavailable",
+  "config": {
+    "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+    "style": "pastel",
+    "prompts": [
+      "Festive product photo of a telescope with a gold ribbon, centered on a soft red background with paper snowflakes and gold Christmas ornaments, soft studio lighting, high detail, no text",
+      "Festive product photo of a wooden train set with a gold ribbon, centered on a soft red background with paper snowflakes and gold Christmas ornaments, soft studio lighting, high detail, no text",
+      "Festive product photo of a robot kit with a gold ribbon, centered on a soft red background with paper snowflakes and gold Christmas ornaments, soft studio lighting, high detail, no text",
+      "Festive product photo of a paint set with a gold ribbon, centered on a soft red background with paper snowflakes and gold Christmas ornaments, soft studio lighting, high detail, no text",
+      "Festive product photo of a microscope with a gold ribbon, centered on a soft red background with paper snowflakes and gold Christmas ornaments, soft studio lighting, high detail, no text",
+      "Festive product photo of a plush reindeer with a gold ribbon, centered on a soft red background with paper snowflakes and gold Christmas ornaments, soft studio lighting, high detail, no text",
+      "Festive product photo of a soccer ball with a gold ribbon, centered on a soft red background with paper snowflakes and gold Christmas ornaments, soft studio lighting, high detail, no text",
+      "Festive product photo of ice skates with a gold ribbon, centered on a soft red background with paper snowflakes and gold Christmas ornaments, soft studio lighting, high detail, no text",
+      "Festive product photo of building blocks with a gold ribbon, centered on a soft red background with paper snowflakes and gold Christmas ornaments, soft studio lighting, high detail, no text",
+      "Festive product photo of a storybook with a gold ribbon, centered on a soft red background with paper snowflakes and gold Christmas ornaments, soft studio lighting, high detail, no text"
+    ],
+    "negative_prompt": "people, faces, hands, text, letters, numbers, price tag, label, barcode, watermark, logo",
+    "size": "1024x1024",
+    "num_inference_steps": 20,
+    "guidance_scale": 4.5,
+    "seed": 7,
+    "preview_images_not_counted": 4
+  },
+  "env": {
+    "driver": null,
+    "cuda": null,
+    "torch": null,
+    "diffusers": null,
+    "peak_vram_gb": null,
+    "gpu": "L40S"
+  },
+  "assets": [
+    {
+      "file": "asset-01.png",
+      "bytes": 1067443,
+      "sha256": "4f48acc5d5add3302b9cb259ddfab75ff930446dd315cc6c33a4444171b343d3"
+    },
+    {
+      "file": "asset-02.png",
+      "bytes": 1212249,
+      "sha256": "59af6d483e2464dfa0ffff1d8f6e275c9b7f1d33cb692eb4a94fb08fc115514c"
+    },
+    {
+      "file": "asset-03.png",
+      "bytes": 1231505,
+      "sha256": "c0ea5344c65be877c43409896d115e4951e3430babce2028f2958699acfc8750"
+    },
+    {
+      "file": "asset-04.png",
+      "bytes": 1279936,
+      "sha256": "b6f536b3c2ddeb82442886569d6a72654980ab5995b16a68f2de6f179a89d78e"
+    },
+    {
+      "file": "asset-05.png",
+      "bytes": 1254944,
+      "sha256": "609d8bc8b6a696666dce5a9efcfe39dd8db0f56307799f0f155936e83afc5733"
+    },
+    {
+      "file": "asset-06.png",
+      "bytes": 1284453,
+      "sha256": "5eadd042fd4f61e923619e614a2ed8c9e400dd6e14f8efddc0c3a2c7cdf830aa"
+    },
+    {
+      "file": "asset-07.png",
+      "bytes": 1193721,
+      "sha256": "6f0e646582fb45e24851cd0cde05af3a5e70da41a1fa6652002dca86ab7b73fd"
+    },
+    {
+      "file": "asset-08.png",
+      "bytes": 1357558,
+      "sha256": "6490e02ace43eb3005126ac970a452ea7f5001b31d04e3a13e009e8fa0e2ce00"
+    },
+    {
+      "file": "asset-09.png",
+      "bytes": 1105558,
+      "sha256": "1f4dca91a45169df3a97b14ea37faeaa832a28adc9cc30dfb6fba848aeea4185"
+    },
+    {
+      "file": "asset-10.png",
+      "bytes": 1350503,
+      "sha256": "b0325ee60807b302087b467f1141324539bcd518eb49158a3638364d3676d58a"
+    }
+  ],
+  "status": "completed",
+  "created_at": "2026-11-30T03:00:05+00:00",
+  "cost": {
+    "rate_usd_per_hour": 0.81,
+    "marginal_compute_usd": 0.0006852375,
+    "fixed_run_usd": 0.1110992883861065,
+    "projected_compute_usd_per_asset": {
+      "1": 0.1117845258861065,
+      "10": 0.01179516633861065,
+      "1000": 0.0007963367883861064
+    },
+    "breakeven_assets": null
+  }
+}
