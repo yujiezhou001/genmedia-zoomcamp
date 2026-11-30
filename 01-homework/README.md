@@ -12,18 +12,9 @@ Module 1 of [Production AI Agents for Generative Media](https://github.com/DataT
 
 **Wishfill** is a gift-redemption service I made up for this project. It's a fictional brand, not a real store. Each child's Christmas wish comes back as an online-order-style summary that says **Redeemed** instead of Paid. Sana draws a festive product photo of the wished-for gift. A page layout with the child's name and the item goes on top later, with Pillow, because Sana can't write readable text. I picked it because it turns the course's 200-kid wishlist into real records, and a familiar order-summary page makes the wish feel delivered.
 
-The ten gifts are the first ten wishes in the course's `examples/mediafactory/data/kids.csv`, so Homework 3 can reuse the same prompt for all 200 kids.
+The ten gifts are the first ten wishes in [data/kids.csv](../data/kids.csv), so Homework 3 can reuse the same prompt for all 200 kids.
 
-## Answers
-
-| # | Question | Answer |
-|---|---|---|
-| Q2 | Model | Sana 1.6B (`Efficient-Large-Model/Sana_1600M_1024px_diffusers`) |
-| Q3 | Modality | Text-to-image |
-| Q4 | How it ran | Nebius Serverless AI **Endpoint** (Sana template), called over HTTPS from a notebook on my laptop |
-| Q5 | GPU | 1× NVIDIA L40S 48 GB (`gpu-l40s-a`, preset `1gpu-8vcpu-32gb`), preemptible, eu-north1 |
-| Q6 | Median generation time | **3.05 s** |
-| Q7 | Projected cost per asset at N = 1000 | **$0.0008** |
+**Stack:** Sana 1.6B (`Efficient-Large-Model/Sana_1600M_1024px_diffusers`, text-to-image) on a Nebius Serverless AI Endpoint from the Sana template: one preemptible NVIDIA L40S 48 GB (`gpu-l40s-a`, preset `1gpu-8vcpu-32gb`) in eu-north1, called over HTTPS from a notebook on my laptop.
 
 ## How I measured
 
@@ -37,7 +28,7 @@ The ten gifts are the first ten wishes in the course's `examples/mediafactory/da
 | Fixed cost per session, F = rate × (startup + load) | $0.111 |
 | Projected cost per image, F / N + c | N = 1: $0.112 · N = 10: $0.0118 · N = 1000: **$0.00080** |
 
-With the compute-only rate ($0.75/h) that the course's tables use, Q7 would be about $0.00074.
+With the compute-only rate ($0.75/h) that the course's tables use, the projection at N = 1000 would be about $0.00074.
 
 The whole session (Create → Delete) lasted 45.4 min, about $0.61. Most of that was idle time while I worked through the notebook step by step.
 
@@ -53,9 +44,12 @@ The whole session (Create → Delete) lasted 45.4 min, about $0.61. Most of that
 
 ## Files
 
-- [hw1-gpu-media-worker.ipynb](hw1-gpu-media-worker.ipynb): the notebook, with outputs
+- [hw1-gpu-media-worker.ipynb](hw1-gpu-media-worker.ipynb): the notebook, with the outputs of my run on 30 Nov 2026
 - [results/](results/): the ten assets, the four style previews, and `metrics.json` (settings, timings, file hashes, cost)
+- `common.py`, `image.py`, `models.py`, `share_card.py`: the course's helper code the notebook imports (Endpoint setup, image requests, cost math, share card), copied unchanged; see [Credits](../README.md#credits)
 
 ## How to run it
 
-The notebook imports the course's helper files (`common.py`, `image.py`), so it runs from the course repository's `01-consistent-media-generation-on-serverless-gpus/code/` folder with the course's `uv` environment. Create an Endpoint from the Sana template (preemptible L40S in eu-north1, bearer token on), run the cells top to bottom, and delete the Endpoint when you're done.
+1. Set up the environment ([Setup](../README.md#setup)) and open the notebook with it as the kernel. The helper files sit next to the notebook, so cell 1 finds them.
+2. Running the GPU cells starts a **new, billed** GPU session; my results above are already saved. Create an Endpoint from the [Sana template](https://console.nebius.com/serverless/endpoint/create?template=sana) (preemptible L40S in eu-north1, bearer token on), click Create, and run the cells top to bottom. The Endpoint URL and token are saved to `01-homework/.env` and new images go to `01-homework/runs/`; Git ignores both.
+3. Delete the Endpoint as soon as the ten images are done: it bills every second it is running, even idle.
