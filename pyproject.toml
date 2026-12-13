@@ -8,6 +8,10 @@ dependencies = [
     "pydantic>=2.7,<3",
     "pillow>=13,<15",
     "ipykernel>=6.29,<8",
+    "pydantic-ai-slim[openai]>=2.70,<3",
+    "python-dotenv>=1.2.4",
+    "requests>=2.31,<3",
+    "nebius-serverless>=0.2.1,<0.3",
 ]
 
 [tool.uv]
